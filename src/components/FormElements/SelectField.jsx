@@ -38,7 +38,7 @@ const SelectField = ({ label, options, value, onSelect, errorMessage }) => {
             errorMessage
               ? "border-red-500"
               : open
-              ? "border-blue-300 "
+              ? "border-primary/50 "
               : "border-gray-300 "
           } flex justify-between items-center gap-5 px-4 py-1 cursor-pointer`}
           onClick={() => setOpen(!open)}
