@@ -2,7 +2,10 @@ import { useSelector } from "react-redux";
 import { userState } from "../../redux/auth/AuthSlice";
 import { useNavigate } from "react-router-dom";
 import CustomButton from "../../components/CustomButton/CustomButton";
-import { getAllAppointments } from "../../api/endpoints/appointment";
+import {
+  getAllAppointments,
+  updateStatus,
+} from "../../api/endpoints/appointment";
 import { useEffect, useState } from "react";
 import DataTable from "../../components/DataTable/DataTable";
 import { appointmentColumns } from "../../utils/tableColumns/AppointmentColumns";
@@ -10,6 +13,8 @@ import LoaderMui from "../../components/LoaderMui/LoaderMui";
 
 const Appointment = () => {
   const { user } = useSelector(userState);
+  console.log(user);
+
   const navigate = useNavigate();
   const [appointmentList, setAppointmentList] = useState([]);
   const [isLoader, setIsLoader] = useState(false);
@@ -38,9 +43,24 @@ const Appointment = () => {
     navigate("create");
   };
 
+  const handelStatusUpdate = async (id, status) => {
+    try {
+      const res = await updateStatus(id, { status });
+      if (res.data && res.data.success) {
+        fetchAppointmentList();
+      }
+    } catch (error) {
+      console.log(error);
+    }
+    console.log(id);
+    console.log(status);
+  };
+
   useEffect(() => {
     fetchAppointmentList();
   }, []);
+
+  const column = appointmentColumns(handelStatusUpdate, user.role);
 
   if (isLoader) {
     return <LoaderMui />;
@@ -58,7 +78,7 @@ const Appointment = () => {
           />
         )}
       </div>
-      <DataTable columns={appointmentColumns} data={appointmentList} />
+      <DataTable columns={column} data={appointmentList} />
     </div>
   );
 };

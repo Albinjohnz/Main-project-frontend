@@ -10,3 +10,7 @@ export const getAllAppointments = async (params) => {
 export const createAppointment = async (payload) => {
   return privateRequest.post("/appointment", payload);
 };
+
+export const updateStatus = async (id, payload) => {
+  return privateRequest.put(`/appointment/${id}/confirm`, payload);
+};
