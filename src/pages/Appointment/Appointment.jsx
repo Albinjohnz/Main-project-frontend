@@ -6,17 +6,21 @@ import { getAllAppointments } from "../../api/endpoints/appointment";
 import { useEffect, useState } from "react";
 import DataTable from "../../components/DataTable/DataTable";
 import { appointmentColumns } from "../../utils/tableColumns/AppointmentColumns";
+import LoaderMui from "../../components/LoaderMui/LoaderMui";
 
 const Appointment = () => {
   const user = useSelector(userState);
   const navigate = useNavigate();
   const [appointmentList, setAppointmentList] = useState([]);
+  const [isLoader, setIsLoader] = useState(false);
 
   const fetchAppointmentList = async () => {
+    setIsLoader(true);
     try {
       const res = await getAllAppointments();
       if (res.data && res.data.success) {
         setAppointmentList(res.data.data);
+        setIsLoader(false);
       }
     } catch (error) {
       console.log(error);
@@ -28,6 +32,10 @@ const Appointment = () => {
   useEffect(() => {
     fetchAppointmentList();
   }, []);
+
+  if (isLoader) {
+    return <LoaderMui />;
+  }
 
   return (
     <div>

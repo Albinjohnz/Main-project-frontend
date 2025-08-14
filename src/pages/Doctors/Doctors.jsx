@@ -6,17 +6,21 @@ import { getAllDoctors } from "../../api/endpoints/doctor";
 import CustomButton from "../../components/CustomButton/CustomButton";
 import DataTable from "../../components/DataTable/DataTable";
 import { doctorColumns } from "../../utils/tableColumns/doctorColumns";
+import LoaderMui from "../../components/LoaderMui/LoaderMui";
 
 const Doctors = () => {
   const user = useSelector(userState);
   const navigate = useNavigate();
   const [doctorList, setDoctorList] = useState([]);
+  const [isLoader, setIsLoader] = useState(false);
 
   const fetchDoctorList = async () => {
+    setIsLoader(true);
     try {
       const res = await getAllDoctors();
       if (res.data && res.data.success) {
         setDoctorList(res.data.data);
+        setIsLoader(false);
       }
     } catch (error) {
       console.log(error);
@@ -29,6 +33,9 @@ const Doctors = () => {
     fetchDoctorList();
   }, []);
 
+  if (isLoader) {
+    return <LoaderMui />;
+  }
   return (
     <div>
       <div className="flex justify-between items-center mb-5">

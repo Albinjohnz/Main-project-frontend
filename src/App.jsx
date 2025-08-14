@@ -8,6 +8,7 @@ import SnackbarComponent from "./components/SnachbarComponent/SnachbarComponent"
 import Appointment from "./pages/Appointment/Appointment";
 import Users from "./pages/Users/Users";
 import Doctors from "./pages/Doctors/Doctors";
+import SignUp from "./pages/SignUp/SignUp";
 
 // const fetchAppointmentList=async()=>{
 //   try{
@@ -63,6 +64,7 @@ function App() {
           />
         </Route>
         <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<SignUp />} />
       </Routes>
       <SnackbarComponent />
     </>

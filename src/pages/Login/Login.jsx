@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { loginSuccess } from "../../redux/auth/AuthSlice";
 import { showSnackbar } from "../../redux/snachbar/snachbarSlice";
 import LoginInput from "../../components/FormElements/LoginInput";
@@ -51,6 +51,12 @@ const Login = () => {
       dispatch(showSnackbar({ message: "Welcome back to dashboard" }));
     } catch (error) {
       console.log(error);
+      dispatch(
+        showSnackbar({
+          message: error.response.data.message || "Some error occured",
+          severity: "error",
+        })
+      );
     }
   };
   return (
@@ -86,6 +92,12 @@ const Login = () => {
               onClick={handleSubmit}
               className=" w-full h-[50px] "
             />
+            <p>
+              don't have an account?{" "}
+              <Link to={"/signup"} className="text-[#4285F4] cursor-pointer">
+                Sign Up
+              </Link>
+            </p>
           </div>
         </div>
       </div>
@@ -94,8 +106,6 @@ const Login = () => {
           src={LoginImage}
           alt="Login Grapics"
           className="w-full h-screen object-fill"
-          width={1000}
-          height={1000}
         />
       </div>
     </div>
