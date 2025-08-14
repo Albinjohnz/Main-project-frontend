@@ -37,7 +37,7 @@ const VerifyOtp = ({ email }) => {
       console.log(error);
       dispatch(
         showSnackbar({
-          message: error.message || "Invalid OTP or Expiried",
+          message: error.response.data.message,
           severity: "error",
         })
       );

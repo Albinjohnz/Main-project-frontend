@@ -8,8 +8,11 @@ import { Link } from "react-router-dom";
 import dayjs from "dayjs";
 import { createPatient } from "../../api/endpoints/users";
 import { VERIFYOTP } from "./SignUp";
+import { showSnackbar } from "../../redux/snachbar/snachbarSlice";
+import { useDispatch } from "react-redux";
 
 const SignUpForms = ({ setSteps, setEmail }) => {
+  const dispatch = useDispatch();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -70,6 +73,12 @@ const SignUpForms = ({ setSteps, setEmail }) => {
         }
       } catch (error) {
         console.log(error);
+        dispatch(
+          showSnackbar({
+            message: error.response.data.message,
+            severity: "error",
+          })
+        );
       }
     }
   };

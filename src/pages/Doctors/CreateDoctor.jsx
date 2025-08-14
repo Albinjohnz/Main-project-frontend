@@ -89,12 +89,20 @@ const CreateDoctor = () => {
       setErrors(validationErrors);
     } else {
       setErrors({});
-      const res = await createDoctors(formData);
-      if (res.data && res.data.success) {
-        dispatch(showSnackbar({ message: res.data.message }));
-        setFormData({ ...emptyFormData });
+      try {
+        const res = await createDoctors(formData);
+        if (res.data && res.data.success) {
+          dispatch(showSnackbar({ message: res.data.message }));
+          setFormData({ ...emptyFormData });
+        }
+      } catch (error) {
+        dispatch(
+          showSnackbar({
+            message: error.response.data.message,
+            severity: "error",
+          })
+        );
       }
-      console.log("Form Submitted:", formData);
     }
   };
   return (
