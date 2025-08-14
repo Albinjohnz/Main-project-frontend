@@ -1,7 +1,72 @@
+import { Route, Routes } from "react-router-dom";
 import "./App.css";
+import Login from "./pages/Login/Login";
+import ProtectRoute from "./components/ProtectRoute/ProtectRoute";
+import Layout from "./pages/Layout/Layout";
+import Dashboard from "./pages/Dashboard/Dashboard";
+import SnackbarComponent from "./components/SnachbarComponent/SnachbarComponent";
+import Appointment from "./pages/Appointment/Appointment";
+import Users from "./pages/Users/Users";
+import Doctors from "./pages/Doctors/Doctors";
+
+// const fetchAppointmentList=async()=>{
+//   try{
+// const res=await
+//   }catch(error){
+// console.log(error);
+//   }
+// }
 
 function App() {
-  return <>hello</>;
+  return (
+    <>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <ProtectRoute allowedRoles={["admin", "patient", "doctor"]}>
+              <Layout />
+            </ProtectRoute>
+          }
+        >
+          <Route
+            index
+            element={
+              <ProtectRoute allowedRoles={["admin", "patient", "doctor"]}>
+                <Dashboard />
+              </ProtectRoute>
+            }
+          />
+          <Route
+            path="appointment"
+            element={
+              <ProtectRoute allowedRoles={["admin", "patient", "doctor"]}>
+                <Appointment />
+              </ProtectRoute>
+            }
+          />
+          <Route
+            path="users"
+            element={
+              <ProtectRoute allowedRoles={["admin"]}>
+                <Users />
+              </ProtectRoute>
+            }
+          />
+          <Route
+            path="doctor"
+            element={
+              <ProtectRoute allowedRoles={["admin", "patient"]}>
+                <Doctors />
+              </ProtectRoute>
+            }
+          />
+        </Route>
+        <Route path="/login" element={<Login />} />
+      </Routes>
+      <SnackbarComponent />
+    </>
+  );
 }
 
 export default App;
