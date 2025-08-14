@@ -9,6 +9,7 @@ import Appointment from "./pages/Appointment/Appointment";
 import Users from "./pages/Users/Users";
 import Doctors from "./pages/Doctors/Doctors";
 import SignUp from "./pages/SignUp/SignUp";
+import CreateAppointment from "./pages/Appointment/CreateAppointment";
 
 // const fetchAppointmentList=async()=>{
 //   try{
@@ -43,6 +44,14 @@ function App() {
             element={
               <ProtectRoute allowedRoles={["admin", "patient", "doctor"]}>
                 <Appointment />
+              </ProtectRoute>
+            }
+          />
+          <Route
+            path="appointment/create"
+            element={
+              <ProtectRoute allowedRoles={["patient"]}>
+                <CreateAppointment />
               </ProtectRoute>
             }
           />

@@ -9,15 +9,22 @@ import { appointmentColumns } from "../../utils/tableColumns/AppointmentColumns"
 import LoaderMui from "../../components/LoaderMui/LoaderMui";
 
 const Appointment = () => {
-  const user = useSelector(userState);
+  const { user } = useSelector(userState);
   const navigate = useNavigate();
   const [appointmentList, setAppointmentList] = useState([]);
   const [isLoader, setIsLoader] = useState(false);
 
   const fetchAppointmentList = async () => {
     setIsLoader(true);
+    let params = {};
+
+    if (user.role === "patient") {
+      params = { patient: user._id };
+    } else if (user.role === "doctor") {
+      params = { doctor: user._id };
+    }
     try {
-      const res = await getAllAppointments();
+      const res = await getAllAppointments(params);
       if (res.data && res.data.success) {
         setAppointmentList(res.data.data);
         setIsLoader(false);
@@ -27,7 +34,9 @@ const Appointment = () => {
     }
   };
 
-  const handleClick = () => {};
+  const handleClick = () => {
+    navigate("create");
+  };
 
   useEffect(() => {
     fetchAppointmentList();
@@ -41,11 +50,13 @@ const Appointment = () => {
     <div>
       <div className="flex justify-between items-center mb-5">
         <h3 className="text-2xl font-semibold">Appointment List</h3>
-        <CustomButton
-          label="Add Appointment"
-          onClick={handleClick}
-          className="px-3 py-1.5"
-        />
+        {user.role === "patient" && (
+          <CustomButton
+            label="Add Appointment"
+            onClick={handleClick}
+            className="px-3 py-1.5"
+          />
+        )}
       </div>
       <DataTable columns={appointmentColumns} data={appointmentList} />
     </div>

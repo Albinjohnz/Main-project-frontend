@@ -3,9 +3,13 @@ import { BiSolidBookAdd } from "react-icons/bi";
 import { FaUserDoctor } from "react-icons/fa6";
 import { PiUsersThreeFill } from "react-icons/pi";
 import { RiDashboardFill } from "react-icons/ri";
+import { useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
+import { userState } from "../../redux/auth/AuthSlice";
 
 const Sidebar = () => {
+  const { user } = useSelector(userState);
+
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const path = pathname.split("/")[1];
@@ -15,24 +19,31 @@ const Sidebar = () => {
       label: "Dashboard",
       Icon: RiDashboardFill,
       url: "",
+      roles: ["patient", "doctor", "admin"],
     },
     {
       label: "Appointments",
       Icon: BiSolidBookAdd,
       url: "appointment",
+      roles: ["patient", "doctor", "admin"],
     },
     {
       label: "Users",
       Icon: PiUsersThreeFill,
       url: "users",
+      roles: ["admin"],
     },
     {
       label: "Doctors",
       Icon: FaUserDoctor,
       url: "doctor",
+      roles: ["patient", "admin"],
     },
   ];
 
+  const filteredSidebar = sidebarItems.filter((item) =>
+    item.roles.includes(user.role)
+  );
   return (
     <div className="max-md:hidden bg-white w-[220px] lg:w-[280px] h-screen  sticky top-0 left-0 shrink-0 border-r border-r-gray-200 px-2 z-[1400] ">
       <div className=" text-center py-2 mb-10">
@@ -40,7 +51,7 @@ const Sidebar = () => {
           Health Care
         </h3>
       </div>
-      {sidebarItems.map((sideItem, index) => {
+      {filteredSidebar.map((sideItem, index) => {
         const { Icon, label, url } = sideItem;
         return (
           <div

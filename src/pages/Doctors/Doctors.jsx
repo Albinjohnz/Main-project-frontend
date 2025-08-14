@@ -9,7 +9,7 @@ import { doctorColumns } from "../../utils/tableColumns/doctorColumns";
 import LoaderMui from "../../components/LoaderMui/LoaderMui";
 
 const Doctors = () => {
-  const user = useSelector(userState);
+  const { user } = useSelector(userState);
   const navigate = useNavigate();
   const [doctorList, setDoctorList] = useState([]);
   const [isLoader, setIsLoader] = useState(false);
@@ -40,11 +40,13 @@ const Doctors = () => {
     <div>
       <div className="flex justify-between items-center mb-5">
         <h3 className="text-2xl font-semibold">Doctor List</h3>
-        <CustomButton
-          label="Add Doctor"
-          onClick={handleClick}
-          className="px-3 py-1.5"
-        />
+        {user.role === "admin" && (
+          <CustomButton
+            label="Add Doctor"
+            onClick={handleClick}
+            className="px-3 py-1.5"
+          />
+        )}
       </div>
       <DataTable columns={doctorColumns} data={doctorList} />
     </div>

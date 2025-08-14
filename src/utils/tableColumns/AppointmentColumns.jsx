@@ -1,8 +1,12 @@
+import dayjs from "dayjs";
+
 export const appointmentColumns = [
   {
     accessorKey: "date",
     header: "Appointment Date",
-    cell: ({ getValue }) => new Date(getValue()).toLocaleDateString(),
+    cell: ({ getValue }) => (
+      <span>{dayjs(getValue()).format("DD-MM-YYYY")}</span>
+    ),
   },
   {
     accessorKey: "doctor.name",

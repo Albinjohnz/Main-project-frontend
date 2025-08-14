@@ -16,3 +16,5 @@ const TextAreaField = ({ label, name, value, onChange, ...rest }) => {
     </div>
   );
 };
+
+export default TextAreaField;
